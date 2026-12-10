@@ -4,6 +4,7 @@ const main = document.querySelector("#main");
 const unitList = document.querySelector("#unit-list");
 const notice = document.querySelector("#notice");
 const storageKey = "tanuloter-progress-v1";
+const currentUnitKey = "tanuloter-current-unit-v1";
 let units = [];
 let errors = [];
 let progress = {};
@@ -31,7 +32,9 @@ function showError(message) {
 
 function save() {
   try {
+    if (currentUnit) unitState().currentPage = page;
     localStorage.setItem(storageKey, JSON.stringify(progress));
+    if (currentUnit) localStorage.setItem(currentUnitKey, currentUnit.id);
   } catch (error) {
     showError(`Nem sikerült helyben menteni a haladást: ${error.message}`);
   }
@@ -156,6 +159,7 @@ function sectionTitle(section, index) {
 function selectUnit(unit) {
   currentUnit = unit;
   page = 0;
+  save();
   render();
 }
 
@@ -405,12 +409,14 @@ function render() {
 }
 
 async function init() {
+  let savedUnitId;
   try {
     const stored = localStorage.getItem(storageKey);
     if (stored) {
       progress = JSON.parse(stored);
       if (!progress || typeof progress !== "object" || Array.isArray(progress)) throw new Error("Érvénytelen mentési formátum.");
     }
+    savedUnitId = localStorage.getItem(currentUnitKey);
   } catch (error) {
     progress = {};
     showError(`A mentett haladás nem olvasható: ${error.message}. Az új mentések felülírhatják.`);
@@ -431,7 +437,12 @@ async function init() {
         errors.push(`${file.name}: ${error.message}`);
       }
     });
-    currentUnit = units[0] || null;
+    currentUnit = units.find((unit) => unit.id === savedUnitId) || units[0] || null;
+    if (currentUnit) {
+      const state = unitState();
+      page = Number.isInteger(state.currentPage) && state.currentPage >= 0 && state.currentPage <= state.reached
+        ? state.currentPage : state.reached;
+    }
     render();
   } catch (error) {
     main.replaceChildren(element("h1", "", "Nem sikerült betölteni a tananyagokat"), element("p", "lead", `Ellenőrizd, hogy fut-e a helyi szerver, majd frissítsd az oldalt. Részletek: ${error.message}`));

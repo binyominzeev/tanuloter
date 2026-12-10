@@ -32,7 +32,7 @@ Az alkalmazás kizárólag a helyi gépen figyel. A mentés az adott böngésző
 
 ## Tanulás
 
-A részek sorrendben nyílnak meg, de a már bejárt részek bármikor újra megnyithatók. A feleletválasztós kérdés válaszát ellenőrizni kell a továbblépéshez; hibás válasz után lehet újrapróbálkozni vagy később visszatérni. Az összegzés a legutóbb ellenőrzött válaszokat számolja. A gyakorlati feladat és az önreflexió szabad szöveges válaszait az alkalmazás menti, de tartalmukat nem értékeli automatikusan.
+A részek sorrendben nyílnak meg, de a már bejárt részek bármikor újra megnyithatók. Újraindításkor az utoljára megnyitott tanegység és rész jelenik meg, akkor is, ha egy korábbi részhez léptél vissza. A régebbi mentéseknél, amelyek még nem tartalmazzák ezt az információt, a legutóbb elért rész nyílik meg. A feleletválasztós kérdés válaszát ellenőrizni kell a továbblépéshez; hibás válasz után lehet újrapróbálkozni vagy később visszatérni. Az összegzés a legutóbb ellenőrzött válaszokat számolja. A gyakorlati feladat és az önreflexió szabad szöveges válaszait az alkalmazás menti, de tartalmukat nem értékeli automatikusan.
 
 ## Új tananyag hozzáadása
 
