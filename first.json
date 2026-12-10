@@ -1,0 +1,108 @@
+
+{
+  "id": "didaktika-01",
+  "title": "A pedagógiai célkitűzés",
+  "subtitle": "Mit szeretnék megváltoztatni a tanulóban?",
+  "estimated_minutes": 35,
+  "objectives": [
+    "Megkülönböztetni a témát a tanulási céltól.",
+    "Felismerni a tudás, attitűd és viselkedés közötti különbséget.",
+    "Mérhető és megfigyelhető tanulási célokat megfogalmazni."
+  ],
+  "sections": [
+    {
+      "type": "lesson",
+      "title": "1. A téma még nem tanulási cél",
+      "content": "Ha azt mondom, hogy a jó szemről szeretnék tanítani, még nem határoztam meg, mit szeretnék elérni. A téma azt mondja meg, miről beszélek. A tanulási cél azt, hogy mit lesz képes másképpen gondolni, megérteni vagy tenni a hallgató az oktatás után."
+    },
+    {
+      "type": "example",
+      "title": "Példa: a jó szem",
+      "items": [
+        {
+          "weak": "A hallgató megismeri a jó szem fogalmát.",
+          "strong": "A hallgató képes felismerni mások legalább három pozitív tulajdonságát, és meg tudja fogalmazni, hogyan változtatja meg ez a szemlélet a kapcsolatait."
+        },
+        {
+          "weak": "A hallgató tanul a boldogságról.",
+          "strong": "A hallgató képes megkülönböztetni a pillanatnyi örömöt a tartós elégedettségtől, és azonosítani egy saját életében alkalmazható változtatást."
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "title": "2. A tanulási eredmények három szintje",
+      "content": "A tudás, az attitűd és a viselkedés különböző tanulási eredmények. Tudás: valamit megértettem. Attitűd: másképpen viszonyulok hozzá. Viselkedés: ténylegesen másképpen cselekszem. Ezek összefüggnek, de egyik sem következik automatikusan a másikból."
+    },
+    {
+      "type": "lesson",
+      "title": "3. Bloom taxonómiája",
+      "content": "A tanulási célok hat szintje: emlékezés, megértés, alkalmazás, elemzés, értékelés és alkotás. Ezek segítségével meghatározhatjuk, milyen mélységű gondolkodást várunk el. Egy muszár-előadás célja lehet például, hogy a hallgató ne csak felidézzen egy tanítást, hanem új élethelyzetben is alkalmazza."
+    },
+    {
+      "type": "question",
+      "question": "Melyik megfogalmazás valódi tanulási cél?",
+      "options": [
+        "A hallgató halljon a türelemről.",
+        "A hallgató megismerje a türelem jelentőségét.",
+        "A hallgató felismerje egy konfliktushelyzetben a saját indulatait, és kipróbáljon egy tudatos válaszadási módszert."
+      ],
+      "correct": 2,
+      "explanation": "A harmadik konkrét, megfigyelhető tanulási eredményt fogalmaz meg, és a gyakorlati alkalmazást is tartalmazza."
+    },
+    {
+      "type": "question",
+      "question": "Melyik állítás igaz?",
+      "options": [
+        "Ha valaki megértett egy erkölcsi tanítást, biztosan alkalmazza is.",
+        "A tudás, az attitűd és a viselkedés különböző, egymással összefüggő eredmények.",
+        "A tanulási cél mindig a tananyag mennyiségét határozza meg."
+      ],
+      "correct": 1,
+      "explanation": "A megértés önmagában nem garantálja a viselkedés megváltozását."
+    },
+    {
+      "type": "exercise",
+      "title": "Alkalmazás: dolgozd ki a saját témádat",
+      "instruction": "Válassz egy témát a tervezett muszár-sorozatodból, és fogalmazz meg hozzá három különböző tanulási célt!",
+      "fields": [
+        {
+          "id": "topic",
+          "label": "A választott téma",
+          "type": "text"
+        },
+        {
+          "id": "knowledge",
+          "label": "Mit értsen meg a hallgató?",
+          "type": "textarea"
+        },
+        {
+          "id": "attitude",
+          "label": "Milyen szemléletváltozást szeretnék?",
+          "type": "textarea"
+        },
+        {
+          "id": "behavior",
+          "label": "Mit tegyen másképpen?",
+          "type": "textarea"
+        }
+      ]
+    },
+    {
+      "type": "reflection",
+      "title": "Önreflexió",
+      "questions": [
+        "Eddig inkább témákban vagy tanulási eredményekben gondolkodtam?",
+        "Melyik saját előadásomnál nem határoztam meg előre, hogy mit szeretnék elérni?",
+        "Hajlamos vagyok-e összetéveszteni az érdekes előadást a sikeres tanítással?"
+      ]
+    }
+  ],
+  "completion_criteria": {
+    "quiz_min_score": 2,
+    "exercise_required": true,
+    "reflection_required": true
+  },
+  "next_unit": "didaktika-02"
+}
+

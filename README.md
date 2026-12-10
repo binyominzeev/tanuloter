@@ -1,0 +1,54 @@
+# Tanulótér
+
+Egyszerű, egyszemélyes, magyar nyelvű tanulási felület. A tananyagok helyi JSON-fájlokból töltődnek be, a haladás és a válaszok az alkalmazás helyi tárhelyére kerülnek. Használatához nincs szükség internetkapcsolatra vagy fiókra.
+
+## Indítás ablakban Linuxon
+
+Kattints duplán a `Tanuloter.desktop` indítóra. Ha a fájlkezelő rákérdez, engedélyezd az indító futtatását („Allow Launching” vagy „Indítás engedélyezése”). Az ablak bezárásával az alkalmazás leáll.
+
+Az Electron függőségeit az első telepítéskor Node.js 18 vagy újabb segítségével, internetkapcsolattal lehet telepíteni:
+
+```bash
+cd /home/bz/Desktop/aktualis/projects/elearning
+npm install
+```
+
+Az Electron futtatókörnyezet letöltése az első indításkor is történhet, ezért ekkor még szükség lehet internetre; utána a működés offline is lehetséges. Az indító a jelenlegi mappa abszolút útvonalát tartalmazza; ha áthelyezed az alkalmazást, módosítsd a `Tanuloter.desktop` fájl `Exec` és `Icon` útvonalát. Terminálból `npm start` is indítja.
+
+Az ablakos alkalmazás saját tárhelyet használ, amely különbözik a böngészőben korábban elmentett haladástól.
+
+## Indítás böngészőben
+
+Node.js 18 vagy újabb szükséges, ehhez további csomagokat nem kell telepíteni.
+
+```bash
+cd /home/bz/Desktop/aktualis/projects/elearning
+node server.js
+```
+
+Nyisd meg a böngészőben a szerver által kiírt címet: <http://127.0.0.1:4173>. A szerver `Ctrl+C` segítségével leállítható. Másik port például: `PORT=8080 node server.js`.
+
+Az alkalmazás kizárólag a helyi gépen figyel. A mentés az adott böngészőhöz és címhez (porthoz) kötődik: másik böngészőben vagy porton külön haladás látható. A böngésző webhelyadatainak törlése a válaszokat és eredményeket is törli.
+
+## Tanulás
+
+A részek sorrendben nyílnak meg, de a már bejárt részek bármikor újra megnyithatók. A feleletválasztós kérdés válaszát ellenőrizni kell a továbblépéshez; hibás válasz után lehet újrapróbálkozni vagy később visszatérni. Az összegzés a legutóbb ellenőrzött válaszokat számolja. A gyakorlati feladat és az önreflexió szabad szöveges válaszait az alkalmazás menti, de tartalmukat nem értékeli automatikusan.
+
+## Új tananyag hozzáadása
+
+Másolj egy UTF-8 kódolású, `.json` kiterjesztésű fájlt az alkalmazás mappájába a `first.json` mellé, majd indítsd újra az ablakot vagy frissítsd a böngészős oldalt. A fájlok név szerinti sorrendben jelennek meg. Minden tanegységnek egyedi, tartós `id` értéket adj; a mentés ehhez az azonosítóhoz és a részek sorrendjéhez kötődik. Meglévő tananyag részeinek átrendezése vagy jelentős módosítása esetén használj új `id`-t, hogy a régi válaszok ne kerüljenek másik részhez. A hibás fájlok neve és a hiba megjelenik az oldalon, a többi tananyag ettől még használható.
+
+A teljes mintát lásd: [first.json](first.json). A fő mezők:
+
+- `id`, `title`, `sections`: kötelező azonosító, cím és nem üres részek listája.
+- `subtitle`, `estimated_minutes`, `objectives`: opcionális alcím, pozitív percszám és tanulási célokat tartalmazó szöveglista.
+- `sections` elemei:
+  - `lesson`: `title`, `content` szöveg.
+  - `example`: `title`, valamint `items` lista, elemenként `weak` és `strong` szöveggel.
+  - `question`: `question`, legalább két szöveges `options`, `correct` (a helyes válasz nullától induló indexe), `explanation`. A magyarázat minden ellenőrzés után látható.
+  - `exercise`: `title`, `instruction`, valamint `fields` lista. Minden mezőnek egyedi `id`, `label` és `type` (`text` vagy `textarea`) értéke van.
+  - `reflection`: `title` és nem üres `questions` szöveglista.
+- `completion_criteria`: opcionális objektum. A `quiz_min_score` az elvárt helyes válaszok **száma**, nem százalék (alapértelmezés: 0). Az `exercise_required` és `reflection_required` logikai értékek; igaz esetén az adott típus minden mezőjét ki kell tölteni. A teljesítéshez minden kérdést ellenőrizni és minden részt bejárni is szükséges.
+- `next_unit`: opcionális, egy másik betöltött tanegység `id` értéke. Teljesítés után az összegzésről közvetlenül megnyitható.
+
+Az `id` értékek nem lehetnek `__proto__`, `constructor` vagy `prototype`. A szövegek egyszerű szövegként jelennek meg, HTML-kód használata nélkül.

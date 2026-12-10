@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tanulótér
+Comment=Egyszerű, helyben használható tanulási felület
+Exec="/home/bz/Desktop/aktualis/projects/elearning/inditas.sh"
+Icon=/home/bz/Desktop/aktualis/projects/elearning/icon.svg
+Terminal=false
+Categories=Education;
+StartupNotify=true

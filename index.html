@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193d36">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <title>Tanulótér</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Tanulótér kezdőlap">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>tanulótér<span class="brand-dot">.</span></span>
+      </a>
+      <div class="sidebar-heading"><span>SAJÁT TANANYAGAIM</span><span class="sidebar-count" id="unit-count">0</span></div>
+      <div id="unit-list" class="unit-list"></div>
+      <div class="sidebar-bottom">
+        <span class="sidebar-icon" aria-hidden="true">✦</span>
+        <div><strong>Csak a saját tempódban.</strong><p>A haladásodat ezen az eszközön őrizzük meg.</p></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div><span class="topbar-label">TANULÁSI FELÜLET</span><span class="topbar-separator">/</span><span id="top-title">Tananyagaid</span></div>
+        <div class="saved"><span></span> Helyi mentés</div>
+      </header>
+      <main id="main" tabindex="-1"><div class="loading">Tananyagaid betöltése…</div></main>
+    </div>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+</body>
+</html>
