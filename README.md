@@ -36,6 +36,8 @@ A részek sorrendben nyílnak meg, de a már bejárt részek bármikor újra meg
 
 A gyakorlati feladatnál és az önreflexiónál a másolás gomb az adott rész kérdés–válasz párjait JSON-ként a vágólapra helyezi, a tanegység és a rész címével, valamint a feladat utasításával együtt. Az üres válaszok is szerepelnek benne. A kimásolt tartalmat például beillesztheted egy beszélgetésbe; megosztás előtt ellenőrizd, milyen személyes gondolatokat tartalmaz.
 
+Az összegzésben saját kérdés–válasz párokat is hozzáadhatsz: másold be külön a kérdést és a teljes választ, majd kattints a hozzáadásra. A mentett kérdésekre kattintva lenyílik a válasz, a törlés gombbal pedig eltávolíthatod a párt. Ezek a bejegyzések tanegységenként, a haladáshoz hasonlóan csak az adott alkalmazás helyi tárhelyén maradnak meg.
+
 ## Új tananyag hozzáadása
 
 Másolj egy UTF-8 kódolású, `.json` kiterjesztésű fájlt az alkalmazás mappájába a `first.json` mellé, majd indítsd újra az ablakot vagy frissítsd a böngészős oldalt. A fájlok név szerinti sorrendben jelennek meg. Minden tanegységnek egyedi, tartós `id` értéket adj; a mentés ehhez az azonosítóhoz és a részek sorrendjéhez kötődik. Meglévő tananyag részeinek átrendezése vagy jelentős módosítása esetén használj új `id`-t, hogy a régi válaszok ne kerüljenek másik részhez. A hibás fájlok neve és a hiba megjelenik az oldalon, a többi tananyag ettől még használható.

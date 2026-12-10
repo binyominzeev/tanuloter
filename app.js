@@ -367,6 +367,60 @@ function renderSection(card, section, index) {
   footer(card, index === currentUnit.sections.length - 1 ? "Összegzés" : "Tovább", sectionReady(section, index));
 }
 
+function renderSavedQuestions(card) {
+  const state = unitState();
+  if (!Array.isArray(state.savedQuestions)) state.savedQuestions = [];
+  const section = element("section", "saved-questions");
+  section.append(element("h3", "", "Saját kérdések és válaszok"),
+    element("p", "hint", "Ide bemásolhatod a tananyaghoz kapcsolódó beszélgetéseidet. A mentett válaszokat a kérdésre kattintva nyithatod meg."));
+
+  const list = element("div", "saved-question-list");
+  state.savedQuestions.forEach((entry, index) => {
+    const item = element("div", "saved-question");
+    const details = element("details");
+    details.append(element("summary", "", entry.question), element("div", "saved-answer", entry.answer));
+    const remove = button("Törlés", "button button-secondary", () => {
+      if (!window.confirm("Biztosan törlöd ezt a kérdés–válasz párt?")) return;
+      state.savedQuestions.splice(index, 1);
+      save();
+      render();
+    });
+    remove.setAttribute("aria-label", `Kérdés törlése: ${entry.question}`);
+    item.append(details, remove);
+    list.append(item);
+  });
+  if (!state.savedQuestions.length) list.append(element("p", "hint", "Még nincs elmentett kérdés."));
+  section.append(list);
+
+  const form = element("form", "saved-question-form");
+  const questionLabel = element("label", "field", "Kérdés");
+  const question = element("textarea");
+  question.required = true;
+  questionLabel.append(question);
+  const answerLabel = element("label", "field", "Válasz");
+  const answer = element("textarea");
+  answer.required = true;
+  answerLabel.append(answer);
+  const submit = element("button", "button button-primary", "Kérdés és válasz hozzáadása");
+  submit.type = "submit";
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!question.value.trim() || !answer.value.trim()) {
+      const empty = !question.value.trim() ? question : answer;
+      empty.setCustomValidity("Kérlek, töltsd ki ezt a mezőt.");
+      empty.reportValidity();
+      return;
+    }
+    state.savedQuestions.push({ question: question.value, answer: answer.value });
+    save();
+    render();
+  });
+  [question, answer].forEach((input) => input.addEventListener("input", () => input.setCustomValidity("")));
+  form.append(questionLabel, answerLabel, submit);
+  section.append(form);
+  card.append(section);
+}
+
 function renderSummary(card) {
   const summary = result();
   const criteria = currentUnit.completion_criteria || {};
@@ -382,6 +436,7 @@ function renderSummary(card) {
   if (criteria.exercise_required) list.append(element("div", `summary-item${summary.exercisesComplete ? "" : " missing"}`, `Gyakorlati feladat: ${summary.exercisesComplete ? "kitöltve" : "még nincs kitöltve"}`));
   if (criteria.reflection_required) list.append(element("div", `summary-item${summary.reflectionsComplete ? "" : " missing"}`, `Önreflexió: ${summary.reflectionsComplete ? "kitöltve" : "még nincs kitöltve"}`));
   card.append(list);
+  renderSavedQuestions(card);
   if (currentUnit.next_unit) {
     const next = units.find((unit) => unit.id === currentUnit.next_unit);
     if (next && summary.passed) card.append(button("Következő tanegység →", "button button-primary", () => selectUnit(next)));
