@@ -287,6 +287,7 @@ function addField(card, labelText, type, value, onInput) {
   const label = element("label", "field", labelText);
   const input = document.createElement(type === "textarea" ? "textarea" : "input");
   if (type !== "textarea") input.type = "text";
+  input.spellcheck = false;
   input.value = typeof value === "string" ? value : "";
   input.addEventListener("input", () => {
     onInput(input.value);
