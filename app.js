@@ -5,6 +5,7 @@ const unitList = document.querySelector("#unit-list");
 const notice = document.querySelector("#notice");
 const storageKey = "tanuloter-progress-v1";
 const currentUnitKey = "tanuloter-current-unit-v1";
+let markdown;
 let units = [];
 let errors = [];
 let progress = {};
@@ -378,7 +379,9 @@ function renderSavedQuestions(card) {
   state.savedQuestions.forEach((entry, index) => {
     const item = element("div", "saved-question");
     const details = element("details");
-    details.append(element("summary", "", entry.question), element("div", "saved-answer", entry.answer));
+    const answer = element("div", "saved-answer");
+    answer.innerHTML = markdown.render(entry.answer);
+    details.append(element("summary", "", entry.question), answer);
     const remove = button("Törlés", "button button-secondary", () => {
       if (!window.confirm("Biztosan törlöd ezt a kérdés–válasz párt?")) return;
       state.savedQuestions.splice(index, 1);
@@ -396,10 +399,12 @@ function renderSavedQuestions(card) {
   const questionLabel = element("label", "field", "Kérdés");
   const question = element("textarea");
   question.required = true;
+  question.spellcheck = false;
   questionLabel.append(question);
   const answerLabel = element("label", "field", "Válasz");
   const answer = element("textarea");
   answer.required = true;
+  answer.spellcheck = false;
   answerLabel.append(answer);
   const submit = element("button", "button button-primary", "Kérdés és válasz hozzáadása");
   submit.type = "submit";
@@ -496,6 +501,12 @@ function render() {
 }
 
 async function init() {
+  if (typeof window.markdownit !== "function") {
+    main.replaceChildren(element("h1", "", "Nem sikerült betölteni az alkalmazást"),
+      element("p", "lead", "Hiányzik a Markdown-megjelenítő. Telepítsd a függőségeket az npm install paranccsal, majd indítsd újra az alkalmazást."));
+    return;
+  }
+  markdown = window.markdownit({ html: false, breaks: true });
   let savedUnitId;
   try {
     const stored = localStorage.getItem(storageKey);

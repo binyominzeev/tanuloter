@@ -19,7 +19,7 @@ Az ablakos alkalmazás saját tárhelyet használ, amely különbözik a böngé
 
 ## Indítás böngészőben
 
-Node.js 18 vagy újabb szükséges, ehhez további csomagokat nem kell telepíteni.
+Node.js 18 vagy újabb szükséges. Az első indítás előtt telepítsd a függőségeket az alkalmazás mappájában az `npm install` paranccsal; ezt követően a működés offline is lehetséges.
 
 ```bash
 cd /home/bz/Desktop/aktualis/projects/elearning
@@ -36,7 +36,7 @@ A részek sorrendben nyílnak meg, de a már bejárt részek bármikor újra meg
 
 A gyakorlati feladatnál és az önreflexiónál a másolás gomb az adott rész kérdés–válasz párjait JSON-ként a vágólapra helyezi, a tanegység és a rész címével, valamint a feladat utasításával együtt. Az üres válaszok is szerepelnek benne. A kimásolt tartalmat például beillesztheted egy beszélgetésbe; megosztás előtt ellenőrizd, milyen személyes gondolatokat tartalmaz.
 
-Az összegzésben saját kérdés–válasz párokat is hozzáadhatsz: másold be külön a kérdést és a teljes választ, majd kattints a hozzáadásra. A mentett kérdésekre kattintva lenyílik a válasz, a törlés gombbal pedig eltávolíthatod a párt. Ezek a bejegyzések tanegységenként, a haladáshoz hasonlóan csak az adott alkalmazás helyi tárhelyén maradnak meg.
+Az összegzésben saját kérdés–válasz párokat is hozzáadhatsz: másold be külön a kérdést és a teljes választ, majd kattints a hozzáadásra. A mentett kérdésekre kattintva lenyílik a válasz, amely Markdown formázással jelenik meg; a beillesztett HTML-kód szöveg marad. A törlés gombbal eltávolíthatod a párt. Ezek a bejegyzések tanegységenként, a haladáshoz hasonlóan csak az adott alkalmazás helyi tárhelyén maradnak meg.
 
 ## Új tananyag hozzáadása
 
@@ -55,4 +55,4 @@ A teljes mintát lásd: [first.json](first.json). A fő mezők:
 - `completion_criteria`: opcionális objektum. A `quiz_min_score` az elvárt helyes válaszok **száma**, nem százalék (alapértelmezés: 0). Az `exercise_required` és `reflection_required` logikai értékek; igaz esetén az adott típus minden mezőjét ki kell tölteni. A teljesítéshez minden kérdést ellenőrizni és minden részt bejárni is szükséges.
 - `next_unit`: opcionális, egy másik betöltött tanegység `id` értéke. Teljesítés után az összegzésről közvetlenül megnyitható.
 
-Az `id` értékek nem lehetnek `__proto__`, `constructor` vagy `prototype`. A szövegek egyszerű szövegként jelennek meg, HTML-kód használata nélkül.
+Az `id` értékek nem lehetnek `__proto__`, `constructor` vagy `prototype`. A tananyag szövegei egyszerű szövegként jelennek meg, HTML-kód használata nélkül.

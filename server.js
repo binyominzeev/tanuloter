@@ -6,6 +6,7 @@ const root = __dirname;
 const assets = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/app.js": ["app.js", "text/javascript; charset=utf-8"],
+  "/markdown-it.min.js": ["node_modules/markdown-it/dist/markdown-it.min.js", "text/javascript; charset=utf-8"],
   "/style.css": ["style.css", "text/css; charset=utf-8"],
 };
 const nonUnitFiles = new Set(["package.json", "package-lock.json", "npm-shrinkwrap.json"]);

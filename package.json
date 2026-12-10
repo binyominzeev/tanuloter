@@ -7,6 +7,9 @@
   "scripts": {
     "start": "electron ."
   },
+  "dependencies": {
+    "markdown-it": "^14.1.0"
+  },
   "devDependencies": {
     "electron": "^45.7.0"
   }

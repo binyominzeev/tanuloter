@@ -1,0 +1,223 @@
+
+{
+  "unit": "A tanulási eredmények pontos megfogalmazása",
+  "id": "didaktika-02",
+  "section": "Hogyan fogalmazzak meg jó tanulási célokat?",
+  "subtitle": "A szándéktól a megfigyelhető eredményig",
+  "estimated_minutes": 40,
+  "objectives": [
+    "Meg tudja különböztetni az általános oktatási szándékot a konkrét tanulási eredménytől.",
+    "Meg tudja fogalmazni a tanulási eredményeket megfigyelhető igékkel.",
+    "Alkalmazni tudja Bloom taxonómiáját a célok meghatározásánál.",
+    "Fel tudja ismerni a túl általános vagy nem ellenőrizhető célkitűzéseket.",
+    "Önállóan meg tud fogalmazni egy koherens tanulási célrendszert."
+  ],
+  "sections": [
+    {
+      "type": "lesson",
+      "title": "1. A jó szándék még nem tanulási eredmény",
+      "content": "Gyakran ilyen célokat fogalmazunk meg: szeretném, ha a hallgatók jobban megértenék a türelmet; szeretném, ha fontosabb lenne számukra a család; szeretném, ha közelebb kerülnének a Tórához. Ezek értékes pedagógiai szándékok, de nem mondják meg pontosan, miből fogjuk felismerni, hogy a tanulás eredményes volt. A tanulási eredmény azt írja le, mit lesz képes a hallgató a tanítás után megérteni, felismerni, értékelni vagy megtenni. A cél nem feltétlenül az, hogy minden belső változást mérni tudjunk, hanem hogy tisztázzuk, milyen változást szeretnénk elősegíteni.",
+      "example": {
+        "weak": "A hallgató értse meg a jó szem fontosságát.",
+        "strong": "A hallgató meg tudja magyarázni, hogyan befolyásolja a másik ember sikereiről alkotott véleményünket az irigység vagy a jó szem."
+      }
+    },
+    {
+      "type": "lesson",
+      "title": "2. Használj megfigyelhető igéket!",
+      "content": "A célkitűzés akkor hasznos, ha meg tudjuk mondani, milyen bizonyítékból következtetünk a tanulásra. Az olyan igék, mint a tudni, megérteni, átérezni vagy közelebb kerülni, önmagukban nehezen ellenőrizhetők. Ezek helyett vagy mellett használjunk konkrétabb igéket: felsorol, megkülönböztet, összehasonlít, elmagyaráz, alkalmaz, felismer, megindokol, megtervez, kipróbál. Fontos: nem kell minden belső folyamatot külső tesztté alakítani. Az attitűdök esetében például a hallgató saját reflexiója és választásai is adhatnak támpontot.",
+      "examples": [
+        {
+          "weak": "Értse meg a láson hárá problémáját.",
+          "strong": "Ismerjen fel három hétköznapi helyzetet, amelyben láson hárá veszélye merül fel."
+        },
+        {
+          "weak": "Legyen türelmesebb.",
+          "strong": "Egy konfliktushelyzetben tudjon legalább két olyan választ megfogalmazni, amellyel elkerülheti az indulatos reakciót."
+        },
+        {
+          "weak": "Értékelje a sábát nyugalmát.",
+          "strong": "Fogalmazzon meg egy olyan változtatást, amellyel tudatosabban védi a sábát nyugalmát."
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "title": "3. Bloom taxonómiája: a gondolkodás különböző szintjei",
+      "content": "Bloom taxonómiája segít abban, hogy ne csak azt kérdezzük, miről tanítunk, hanem azt is, milyen szintű gondolkodást várunk el. A hat szint egyre összetettebb kognitív műveleteket ír le. Nem kötelező minden tanításnak a legmagasabb szintre eljutnia: néha a pontos ismeret vagy megértés a megfelelő cél.",
+      "levels": [
+        {
+          "name": "1. Emlékezés",
+          "description": "Tények, fogalmak, források felidézése.",
+          "verbs": ["felsorol", "megnevez", "felidéz"],
+          "example": "Sorolja fel a jó szem három jellemzőjét."
+        },
+        {
+          "name": "2. Megértés",
+          "description": "A tanultak saját szavakkal történő magyarázata.",
+          "verbs": ["elmagyaráz", "összefoglal", "értelmez"],
+          "example": "Magyarázza el, miért nem jelenti a jó szem a hibák letagadását."
+        },
+        {
+          "name": "3. Alkalmazás",
+          "description": "A tanult elv használata új helyzetben.",
+          "verbs": ["alkalmaz", "bemutat", "megold"],
+          "example": "Alkalmazza a jó szem elvét egy konkrét konfliktushelyzetben."
+        },
+        {
+          "name": "4. Elemzés",
+          "description": "A helyzet összetevőinek és összefüggéseinek feltárása.",
+          "verbs": ["összehasonlít", "megkülönböztet", "elemez"],
+          "example": "Elemezze, milyen szerepet játszik az irigység egy másik ember sikerére adott reakcióban."
+        },
+        {
+          "name": "5. Értékelés",
+          "description": "Állítások, döntések vagy megoldások indokolt megítélése.",
+          "verbs": ["megítél", "értékel", "megindokol"],
+          "example": "Indokolja meg, hogy egy adott helyzetben milyen reakció felel meg leginkább a jó szem elvének."
+        },
+        {
+          "name": "6. Alkotás",
+          "description": "Új terv, megoldás vagy gondolat létrehozása.",
+          "verbs": ["megtervez", "kidolgoz", "létrehoz"],
+          "example": "Dolgozzon ki egy egyhetes gyakorlatot a jó szem tudatos fejlesztésére."
+        }
+      ]
+    },
+    {
+      "type": "lesson",
+      "title": "4. SMART: legyen a cél jól körülhatárolt",
+      "content": "A SMART egy gyakran használt célkitűzési keret. Segít ellenőrizni, hogy a cél elég konkrét és megvalósítható-e. Az eredeti modell különböző változatokban létezik, ezért itt egy gyakorlati változatot használunk.",
+      "criteria": [
+        {
+          "letter": "S",
+          "name": "Specific – Konkrét",
+          "description": "Világos, pontosan meghatározott eredményt ír le."
+        },
+        {
+          "letter": "M",
+          "name": "Measurable – Megfigyelhető vagy mérhető",
+          "description": "Van valamilyen bizonyíték, amelyből következtethetünk a teljesülésére."
+        },
+        {
+          "letter": "A",
+          "name": "Achievable – Elérhető",
+          "description": "A cél reális az adott idő, előzetes tudás és körülmények között."
+        },
+        {
+          "letter": "R",
+          "name": "Relevant – Releváns",
+          "description": "Valóban hozzájárul a tanítás nagyobb céljához."
+        },
+        {
+          "letter": "T",
+          "name": "Time-bound – Időhöz kötött",
+          "description": "Meghatározható, mikorra várjuk az eredményt."
+        }
+      ],
+      "example": {
+        "weak": "Legyen tudatosabb az információfogyasztásban.",
+        "strong": "A tanítás végére válasszon ki egy számára kevéssé értékes információforrást, és fogalmazzon meg egy konkrét, egy hétig kipróbálható korlátozást."
+      },
+      "note": "A SMART eredetileg általános célkitűzési keret, nem kifejezetten pedagógiai modell. A belső attitűdök és hosszú távú változások esetében nem minden elem alkalmazható ugyanolyan szigorúan."
+    },
+    {
+      "type": "lesson",
+      "title": "5. Nem minden tanulási célt kell ugyanúgy mérni",
+      "content": "A tudás ellenőrzésére használhatunk kérdéseket, magyarázatokat vagy feladatokat. Az alkalmazási képességet konkrét helyzetekkel vizsgálhatjuk. Az attitűd esetében a hallgató önreflexiója, indoklása és választásai adhatnak információt, de ezek nem bizonyítják automatikusan a tartós belső változást. A viselkedés esetében a konkrét cselekvés és annak későbbi utánkövetése adhat erősebb bizonyítékot. Mindig azt a mérési módot válasszuk, amely valóban illeszkedik a célhoz.",
+      "example": {
+        "knowledge": "Kérdés: Magyarázza el, miért lehet káros a folyamatos információfogyasztás.",
+        "attitude": "Reflexió: Miért tartaná értékesnek, ha kevesebb információt engedne be az életébe?",
+        "behavior": "Utánkövetés: Egy hét múlva számoljon be arról, kipróbálta-e a választott korlátozást, és milyen tapasztalata volt."
+      }
+    },
+    {
+      "type": "quiz",
+      "title": "6. Ellenőrző kérdések",
+      "questions": [
+        {
+          "question": "Melyik a legjobban megfogalmazott tanulási eredmény?",
+          "options": [
+            "A hallgató szeresse jobban a családját.",
+            "A hallgató értse meg a családi kapcsolatok fontosságát.",
+            "A hallgató tudjon megnevezni két olyan hétköznapi szokást, amellyel erősítheti a családi kapcsolatait."
+          ],
+          "correct_answer": 2,
+          "explanation": "A harmadik cél konkrét, megfigyelhető eredményt fogalmaz meg. Az első és a második értékes szándék, de nehezen ellenőrizhető."
+        },
+        {
+          "question": "Melyik Bloom-szinthez tartozik, ha a hallgató egy új helyzetben alkalmazza a tanult elvet?",
+          "options": [
+            "Emlékezés",
+            "Alkalmazás",
+            "Elemzés"
+          ],
+          "correct_answer": 1,
+          "explanation": "Az alkalmazás során a tanuló a megismert elvet új helyzetben használja."
+        },
+        {
+          "question": "Melyik állítás igaz az attitűd mérésére?",
+          "options": [
+            "Ha valaki helyesen válaszol egy teszten, biztosan megváltozott az attitűdje.",
+            "Az attitűdöt kizárólag a viselkedésből lehet megismerni.",
+            "Az önreflexió és az indoklás támpontot adhat, de nem bizonyítja önmagában a tartós változást."
+          ],
+          "correct_answer": 2,
+          "explanation": "A belső viszonyulás nem figyelhető meg közvetlenül. Többféle jelből következtethetünk rá, de óvatosan kell értelmeznünk ezeket."
+        }
+      ]
+    },
+    {
+      "type": "exercise",
+      "title": "7. Alkalmazás: javítsd ki a célkitűzéseket",
+      "instruction": "Az alábbi három általános pedagógiai szándékot alakítsd át konkrétabb tanulási eredménnyé. Használj megfigyelhető igéket, és gondold végig, milyen bizonyítékból tudnád felismerni a teljesülést.",
+      "tasks": [
+        {
+          "weak_goal": "A hallgató legyen türelmesebb.",
+          "hint": "Milyen helyzetben és milyen reakcióval tudná megmutatni a türelmet?"
+        },
+        {
+          "weak_goal": "A hallgató értse meg az elégedettség fontosságát.",
+          "hint": "Mit tudna elmagyarázni, összehasonlítani vagy felismerni?"
+        },
+        {
+          "weak_goal": "A hallgató kerüljön közelebb a Tórához.",
+          "hint": "Milyen konkrét tanulási vagy gyakorlati lépést tudna megtervezni?"
+        }
+      ],
+      "required": true
+    },
+    {
+      "type": "exercise",
+      "title": "8. Alkalmazás: dolgozd ki a saját témádat",
+      "instruction": "Válassz egy témát a tervezett muszár-sorozatodból, és fogalmazz meg hozzá három tanulási eredményt: egyet a tudás, egyet az attitűd, egyet a viselkedés területéről. Ezután válassz mindegyikhez egy módszert, amellyel meg tudod vizsgálni, hogy elérted-e a célt.",
+      "fields": [
+        "A választott téma",
+        "Tudás: Mit tudjon vagy értsen meg a hallgató?",
+        "Attitűd: Milyen viszonyulást, értékelést vagy meggyőződést szeretnék elősegíteni?",
+        "Viselkedés: Mit legyen képes másképpen tenni?",
+        "Hogyan ellenőrizném a tudáscélt?",
+        "Milyen reflexióval vagy kérdéssel vizsgálnám az attitűdöt?",
+        "Hogyan követném nyomon a viselkedési célt?"
+      ],
+      "required": true
+    },
+    {
+      "type": "reflection",
+      "title": "9. Önreflexió",
+      "questions": [
+        "Melyik cél megfogalmazása ment a legkönnyebben, és melyik okozott nehézséget?",
+        "Volt-e olyan célom, amelyről kiderült, hogy valójában csak általános jó szándék?",
+        "Milyen bizonyíték alapján mondanám egy előadás után, hogy a hallgatók valóban tanultak valamit?"
+      ],
+      "required": true
+    }
+  ],
+  "completion_criteria": {
+    "quiz_min_score": 3,
+    "exercise_required": true,
+    "reflection_required": true
+  },
+  "next_unit": "didaktika-03"
+}
+
