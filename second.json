@@ -1,8 +1,8 @@
 
 {
-  "unit": "A tanulási eredmények pontos megfogalmazása",
+  "title": "A tanulási eredmények pontos megfogalmazása",
   "id": "didaktika-02",
-  "section": "Hogyan fogalmazzak meg jó tanulási célokat?",
+ "section": "Hogyan fogalmazzak meg jó tanulási célokat?",
   "subtitle": "A szándéktól a megfigyelhető eredményig",
   "estimated_minutes": 40,
   "objectives": [
@@ -132,75 +132,104 @@
       }
     },
     {
-      "type": "quiz",
-      "title": "6. Ellenőrző kérdések",
-      "questions": [
-        {
-          "question": "Melyik a legjobban megfogalmazott tanulási eredmény?",
-          "options": [
-            "A hallgató szeresse jobban a családját.",
-            "A hallgató értse meg a családi kapcsolatok fontosságát.",
-            "A hallgató tudjon megnevezni két olyan hétköznapi szokást, amellyel erősítheti a családi kapcsolatait."
-          ],
-          "correct_answer": 2,
-          "explanation": "A harmadik cél konkrét, megfigyelhető eredményt fogalmaz meg. Az első és a második értékes szándék, de nehezen ellenőrizhető."
-        },
-        {
-          "question": "Melyik Bloom-szinthez tartozik, ha a hallgató egy új helyzetben alkalmazza a tanult elvet?",
-          "options": [
-            "Emlékezés",
-            "Alkalmazás",
-            "Elemzés"
-          ],
-          "correct_answer": 1,
-          "explanation": "Az alkalmazás során a tanuló a megismert elvet új helyzetben használja."
-        },
-        {
-          "question": "Melyik állítás igaz az attitűd mérésére?",
-          "options": [
-            "Ha valaki helyesen válaszol egy teszten, biztosan megváltozott az attitűdje.",
-            "Az attitűdöt kizárólag a viselkedésből lehet megismerni.",
-            "Az önreflexió és az indoklás támpontot adhat, de nem bizonyítja önmagában a tartós változást."
-          ],
-          "correct_answer": 2,
-          "explanation": "A belső viszonyulás nem figyelhető meg közvetlenül. Többféle jelből következtethetünk rá, de óvatosan kell értelmeznünk ezeket."
-        }
-      ]
+      "type": "question",
+      "title": "6. Ellenőrző kérdések (1/3)",
+      "question": "Melyik a legjobban megfogalmazott tanulási eredmény?",
+      "options": [
+        "A hallgató szeresse jobban a családját.",
+        "A hallgató értse meg a családi kapcsolatok fontosságát.",
+        "A hallgató tudjon megnevezni két olyan hétköznapi szokást, amellyel erősítheti a családi kapcsolatait."
+      ],
+      "correct": 2,
+      "explanation": "A harmadik cél konkrét, megfigyelhető eredményt fogalmaz meg. Az első és a második értékes szándék, de nehezen ellenőrizhető."
+    },
+    {
+      "type": "question",
+      "title": "6. Ellenőrző kérdések (2/3)",
+      "question": "Melyik Bloom-szinthez tartozik, ha a hallgató egy új helyzetben alkalmazza a tanult elvet?",
+      "options": [
+        "Emlékezés",
+        "Alkalmazás",
+        "Elemzés"
+      ],
+      "correct": 1,
+      "explanation": "Az alkalmazás során a tanuló a megismert elvet új helyzetben használja."
+    },
+    {
+      "type": "question",
+      "title": "6. Ellenőrző kérdések (3/3)",
+      "question": "Melyik állítás igaz az attitűd mérésére?",
+      "options": [
+        "Ha valaki helyesen válaszol egy teszten, biztosan megváltozott az attitűdje.",
+        "Az attitűdöt kizárólag a viselkedésből lehet megismerni.",
+        "Az önreflexió és az indoklás támpontot adhat, de nem bizonyítja önmagában a tartós változást."
+      ],
+      "correct": 2,
+      "explanation": "A belső viszonyulás nem figyelhető meg közvetlenül. Többféle jelből következtethetünk rá, de óvatosan kell értelmeznünk ezeket."
     },
     {
       "type": "exercise",
       "title": "7. Alkalmazás: javítsd ki a célkitűzéseket",
       "instruction": "Az alábbi három általános pedagógiai szándékot alakítsd át konkrétabb tanulási eredménnyé. Használj megfigyelhető igéket, és gondold végig, milyen bizonyítékból tudnád felismerni a teljesülést.",
-      "tasks": [
+      "fields": [
         {
-          "weak_goal": "A hallgató legyen türelmesebb.",
-          "hint": "Milyen helyzetben és milyen reakcióval tudná megmutatni a türelmet?"
+          "id": "patience",
+          "label": "A hallgató legyen türelmesebb. Tipp: Milyen helyzetben és milyen reakcióval tudná megmutatni a türelmet?",
+          "type": "textarea"
         },
         {
-          "weak_goal": "A hallgató értse meg az elégedettség fontosságát.",
-          "hint": "Mit tudna elmagyarázni, összehasonlítani vagy felismerni?"
+          "id": "contentment",
+          "label": "A hallgató értse meg az elégedettség fontosságát. Tipp: Mit tudna elmagyarázni, összehasonlítani vagy felismerni?",
+          "type": "textarea"
         },
         {
-          "weak_goal": "A hallgató kerüljön közelebb a Tórához.",
-          "hint": "Milyen konkrét tanulási vagy gyakorlati lépést tudna megtervezni?"
+          "id": "torah",
+          "label": "A hallgató kerüljön közelebb a Tórához. Tipp: Milyen konkrét tanulási vagy gyakorlati lépést tudna megtervezni?",
+          "type": "textarea"
         }
-      ],
-      "required": true
+      ]
     },
     {
       "type": "exercise",
       "title": "8. Alkalmazás: dolgozd ki a saját témádat",
       "instruction": "Válassz egy témát a tervezett muszár-sorozatodból, és fogalmazz meg hozzá három tanulási eredményt: egyet a tudás, egyet az attitűd, egyet a viselkedés területéről. Ezután válassz mindegyikhez egy módszert, amellyel meg tudod vizsgálni, hogy elérted-e a célt.",
       "fields": [
-        "A választott téma",
-        "Tudás: Mit tudjon vagy értsen meg a hallgató?",
-        "Attitűd: Milyen viszonyulást, értékelést vagy meggyőződést szeretnék elősegíteni?",
-        "Viselkedés: Mit legyen képes másképpen tenni?",
-        "Hogyan ellenőrizném a tudáscélt?",
-        "Milyen reflexióval vagy kérdéssel vizsgálnám az attitűdöt?",
-        "Hogyan követném nyomon a viselkedési célt?"
-      ],
-      "required": true
+        {
+          "id": "topic",
+          "label": "A választott téma",
+          "type": "text"
+        },
+        {
+          "id": "knowledge",
+          "label": "Tudás: Mit tudjon vagy értsen meg a hallgató?",
+          "type": "textarea"
+        },
+        {
+          "id": "attitude",
+          "label": "Attitűd: Milyen viszonyulást, értékelést vagy meggyőződést szeretnék elősegíteni?",
+          "type": "textarea"
+        },
+        {
+          "id": "behavior",
+          "label": "Viselkedés: Mit legyen képes másképpen tenni?",
+          "type": "textarea"
+        },
+        {
+          "id": "knowledge_check",
+          "label": "Hogyan ellenőrizném a tudáscélt?",
+          "type": "textarea"
+        },
+        {
+          "id": "attitude_check",
+          "label": "Milyen reflexióval vagy kérdéssel vizsgálnám az attitűdöt?",
+          "type": "textarea"
+        },
+        {
+          "id": "behavior_followup",
+          "label": "Hogyan követném nyomon a viselkedési célt?",
+          "type": "textarea"
+        }
+      ]
     },
     {
       "type": "reflection",
@@ -209,8 +238,7 @@
         "Melyik cél megfogalmazása ment a legkönnyebben, és melyik okozott nehézséget?",
         "Volt-e olyan célom, amelyről kiderült, hogy valójában csak általános jó szándék?",
         "Milyen bizonyíték alapján mondanám egy előadás után, hogy a hallgatók valóban tanultak valamit?"
-      ],
-      "required": true
+      ]
     }
   ],
   "completion_criteria": {
