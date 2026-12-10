@@ -34,6 +34,8 @@ Az alkalmazás kizárólag a helyi gépen figyel. A mentés az adott böngésző
 
 A részek sorrendben nyílnak meg, de a már bejárt részek bármikor újra megnyithatók. Újraindításkor az utoljára megnyitott tanegység és rész jelenik meg, akkor is, ha egy korábbi részhez léptél vissza. A régebbi mentéseknél, amelyek még nem tartalmazzák ezt az információt, a legutóbb elért rész nyílik meg. A feleletválasztós kérdés válaszát ellenőrizni kell a továbblépéshez; hibás válasz után lehet újrapróbálkozni vagy később visszatérni. Az összegzés a legutóbb ellenőrzött válaszokat számolja. A gyakorlati feladat és az önreflexió szabad szöveges válaszait az alkalmazás menti, de tartalmukat nem értékeli automatikusan.
 
+A gyakorlati feladatnál és az önreflexiónál a másolás gomb az adott rész kérdés–válasz párjait JSON-ként a vágólapra helyezi, a tanegység és a rész címével, valamint a feladat utasításával együtt. Az üres válaszok is szerepelnek benne. A kimásolt tartalmat például beillesztheted egy beszélgetésbe; megosztás előtt ellenőrizd, milyen személyes gondolatokat tartalmaz.
+
 ## Új tananyag hozzáadása
 
 Másolj egy UTF-8 kódolású, `.json` kiterjesztésű fájlt az alkalmazás mappájába a `first.json` mellé, majd indítsd újra az ablakot vagy frissítsd a böngészős oldalt. A fájlok név szerinti sorrendben jelennek meg. Minden tanegységnek egyedi, tartós `id` értéket adj; a mentés ehhez az azonosítóhoz és a részek sorrendjéhez kötődik. Meglévő tananyag részeinek átrendezése vagy jelentős módosítása esetén használj új `id`-t, hogy a régi válaszok ne kerüljenek másik részhez. A hibás fájlok neve és a hiba megjelenik az oldalon, a többi tananyag ettől még használható.

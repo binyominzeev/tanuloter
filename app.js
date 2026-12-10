@@ -299,6 +299,35 @@ function addField(card, labelText, type, value, onInput) {
   card.append(label);
 }
 
+function addCopyAnswers(card, section, answer) {
+  const status = element("p", "hint");
+  status.setAttribute("role", "status");
+  const copy = button("Kérdések és válaszok másolása JSON-ként", "button button-secondary", async () => {
+    const pairs = section.type === "exercise"
+      ? section.fields.map((field) => ({ question: field.label, answer: typeof answer[field.id] === "string" ? answer[field.id] : "" }))
+      : section.questions.map((question, i) => ({ question, answer: typeof answer[i] === "string" ? answer[i] : "" }));
+    const data = {
+      unit: currentUnit.title,
+      section: section.title,
+      ...(section.type === "exercise" ? { instruction: section.instruction } : {}),
+      questions_and_answers: pairs,
+    };
+    copy.disabled = true;
+    status.textContent = "";
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("A vágólap nem érhető el.");
+      await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+      status.textContent = "A JSON a vágólapra került.";
+    } catch (error) {
+      status.textContent = `Nem sikerült a vágólapra másolni: ${error.message}`;
+    } finally {
+      copy.disabled = false;
+    }
+  });
+  copy.style.marginTop = "18px";
+  card.append(copy, status);
+}
+
 function renderSection(card, section, index) {
   const answer = answerFor(index);
   if (section.type === "question") {
@@ -323,10 +352,12 @@ function renderSection(card, section, index) {
     card.append(element("h2", "", section.title), element("p", "lead", section.instruction),
       element("p", "hint", "A válaszaidat csak te látod. Ez a feladat önálló gyakorlás, nem automatikusan értékelt."));
     section.fields.forEach((field) => addField(card, field.label, field.type, answer[field.id], (value) => { answer[field.id] = value; }));
+    addCopyAnswers(card, section, answer);
   } else if (section.type === "reflection") {
     kicker(card, "✧", "ÖNREFLEXIÓ");
     card.append(element("h2", "", section.title), element("p", "hint", "Szánj egy kis időt a kérdésekre. A gondolataid csak ezen az eszközön maradnak."));
     section.questions.forEach((question, i) => addField(card, question, "textarea", answer[i], (value) => { answer[i] = value; }));
+    addCopyAnswers(card, section, answer);
   }
   if ((section.type === "exercise" && currentUnit.completion_criteria?.exercise_required) ||
       (section.type === "reflection" && currentUnit.completion_criteria?.reflection_required)) {
