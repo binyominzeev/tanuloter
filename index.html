@@ -17,7 +17,14 @@
         <span class="brand-mark" aria-hidden="true">✳</span>
         <span>tanulótér<span class="brand-dot">.</span></span>
       </a>
-      <div class="sidebar-heading"><span>SAJÁT TANANYAGAIM</span><span class="sidebar-count" id="unit-count">0</span></div>
+      <div class="sidebar-heading"><span>TANULÁSI CSOPORTOK</span><span class="sidebar-count" id="unit-count">0</span></div>
+      <div class="library-actions">
+        <button id="add-group" class="library-action" type="button">+ Új csoport</button>
+        <button id="import-unit" class="library-action" type="button">JSON betöltése</button>
+        <input id="unit-file-input" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div id="group-list" class="group-list" aria-label="Tanulási csoportok"></div>
+      <div class="sidebar-heading materials-heading"><span>TANANYAGOK</span></div>
       <div id="unit-list" class="unit-list"></div>
       <div class="sidebar-bottom">
         <span class="sidebar-icon" aria-hidden="true">✦</span>

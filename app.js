@@ -2,14 +2,22 @@
 
 const main = document.querySelector("#main");
 const unitList = document.querySelector("#unit-list");
+const groupList = document.querySelector("#group-list");
 const notice = document.querySelector("#notice");
 const storageKey = "tanuloter-progress-v1";
 const currentUnitKey = "tanuloter-current-unit-v1";
+const importedUnitsKey = "tanuloter-imported-units-v1";
+const libraryKey = "tanuloter-library-v1";
+const UNGROUPED = "ungrouped";
 let markdown;
 let units = [];
+let importedUnits = [];
+let groups = [];
+let groupAssignments = Object.create(null);
 let errors = [];
 let progress = {};
 let currentUnit = null;
+let currentGroupId = null;
 let page = 0;
 
 function element(tag, className, text) {
@@ -29,6 +37,34 @@ function button(text, className, action) {
 function showError(message) {
   notice.textContent = message;
   notice.hidden = false;
+}
+
+function saveLibrary() {
+  try {
+    localStorage.setItem(libraryKey, JSON.stringify({ groups, groupAssignments, currentGroupId }));
+    return true;
+  } catch (error) {
+    showError(`Nem sikerült menteni a csoportokat: ${error.message}`);
+    return false;
+  }
+}
+
+function saveImportedUnits() {
+  try {
+    localStorage.setItem(importedUnitsKey, JSON.stringify(importedUnits));
+    return true;
+  } catch (error) {
+    showError(`Nem sikerült menteni az importált tananyagot: ${error.message}`);
+    return false;
+  }
+}
+
+function unitsInCurrentGroup() {
+  return units.filter((unit) => (groupAssignments[unit.id] || UNGROUPED) === currentGroupId);
+}
+
+function groupCount(groupId) {
+  return units.filter((unit) => (groupAssignments[unit.id] || UNGROUPED) === groupId).length;
 }
 
 function save() {
@@ -157,9 +193,92 @@ function sectionTitle(section, index) {
   return section.title || (section.type === "question" ? `Kérdés ${currentUnit.sections.slice(0, index + 1).filter((s) => s.type === "question").length}` : `Rész ${index + 1}`);
 }
 
+function clearCurrentUnit() {
+  try {
+    localStorage.removeItem(currentUnitKey);
+  } catch (error) {
+    showError(`Nem sikerült menteni a kiválasztott tananyagot: ${error.message}`);
+  }
+}
+
+function selectGroup(groupId) {
+  save();
+  currentGroupId = groupId;
+  const visibleUnits = unitsInCurrentGroup();
+  if (!visibleUnits.includes(currentUnit)) {
+    currentUnit = visibleUnits[0] || null;
+    page = 0;
+  }
+  saveLibrary();
+  if (currentUnit) save();
+  else clearCurrentUnit();
+  render();
+}
+
+function createGroup() {
+  const name = window.prompt("Az új csoport neve:");
+  if (name === null) return;
+  const normalizedName = name.trim();
+  if (!normalizedName) {
+    showError("A csoport neve nem lehet üres.");
+    return;
+  }
+  if (groups.some((group) => group.name.toLocaleLowerCase() === normalizedName.toLocaleLowerCase())) {
+    showError("Már létezik ilyen nevű csoport.");
+    return;
+  }
+  save();
+  groups.push({ id: `group-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name: normalizedName });
+  currentGroupId = groups[groups.length - 1].id;
+  currentUnit = null;
+  page = 0;
+  saveLibrary();
+  clearCurrentUnit();
+  render();
+}
+
+function renameGroup(group) {
+  const name = window.prompt("A csoport új neve:", group.name);
+  if (name === null) return;
+  const normalizedName = name.trim();
+  if (!normalizedName) {
+    showError("A csoport neve nem lehet üres.");
+    return;
+  }
+  if (groups.some((item) => item.id !== group.id && item.name.toLocaleLowerCase() === normalizedName.toLocaleLowerCase())) {
+    showError("Már létezik ilyen nevű csoport.");
+    return;
+  }
+  group.name = normalizedName;
+  saveLibrary();
+  render();
+}
+
+function deleteGroup(group) {
+  if (!window.confirm(`Törlöd a(z) „${group.name}” csoportot? A tananyagok megmaradnak a „Csoport nélkül” listában.`)) return;
+  save();
+  groups = groups.filter((item) => item.id !== group.id);
+  units.forEach((unit) => {
+    if (groupAssignments[unit.id] === group.id) groupAssignments[unit.id] = UNGROUPED;
+  });
+  if (currentGroupId === group.id) {
+    currentGroupId = groups[0]?.id || UNGROUPED;
+    const visibleUnits = unitsInCurrentGroup();
+    currentUnit = visibleUnits[0] || null;
+    page = 0;
+  }
+  saveLibrary();
+  if (currentUnit) save();
+  else clearCurrentUnit();
+  render();
+}
+
 function selectUnit(unit) {
+  save();
+  currentGroupId = groupAssignments[unit.id] || UNGROUPED;
   currentUnit = unit;
   page = 0;
+  saveLibrary();
   save();
   render();
 }
@@ -176,8 +295,9 @@ function go(target) {
 
 function renderUnits() {
   unitList.replaceChildren();
-  document.querySelector("#unit-count").textContent = units.length;
-  units.forEach((unit, index) => {
+  const visibleUnits = unitsInCurrentGroup();
+  document.querySelector("#unit-count").textContent = visibleUnits.length;
+  visibleUnits.forEach((unit, index) => {
     const item = button("", `unit-button${unit === currentUnit ? " active" : ""}`, () => selectUnit(unit));
     item.append(element("span", "unit-number", String(index + 1).padStart(2, "0")));
     const details = element("span", "unit-name", unit.title);
@@ -186,6 +306,33 @@ function renderUnits() {
     if (unit === currentUnit) item.setAttribute("aria-current", "true");
     unitList.append(item);
   });
+}
+
+function renderGroups() {
+  groupList.replaceChildren();
+  groups.forEach((group) => {
+    const row = element("div", "group-row");
+    const select = button("", `group-button${group.id === currentGroupId ? " active" : ""}`, () => selectGroup(group.id));
+    select.append(element("span", "group-name", group.name), element("span", "group-count", String(groupCount(group.id))));
+    if (group.id === currentGroupId) select.setAttribute("aria-current", "true");
+    row.append(select);
+    const rename = button("✎", "group-tool", () => renameGroup(group));
+    rename.setAttribute("aria-label", `${group.name} átnevezése`);
+    rename.title = "Csoport átnevezése";
+    row.append(rename);
+    const remove = button("×", "group-tool", () => deleteGroup(group));
+    remove.setAttribute("aria-label", `${group.name} törlése`);
+    remove.title = "Csoport törlése";
+    row.append(remove);
+    groupList.append(row);
+  });
+  const ungroupedCount = groupCount(UNGROUPED);
+  if (ungroupedCount) {
+    const select = button("", `group-button ungrouped-button${currentGroupId === UNGROUPED ? " active" : ""}`, () => selectGroup(UNGROUPED));
+    select.append(element("span", "group-name", "Csoport nélkül"), element("span", "group-count", String(ungroupedCount)));
+    if (currentGroupId === UNGROUPED) select.setAttribute("aria-current", "true");
+    groupList.append(select);
+  }
 }
 
 function renderNavigation(container) {
@@ -451,8 +598,11 @@ function renderSummary(card) {
 }
 
 function render() {
+  renderGroups();
   renderUnits();
   main.replaceChildren();
+  document.querySelector("#top-title").textContent = currentUnit?.title ||
+    groups.find((group) => group.id === currentGroupId)?.name || "Tananyagaid";
   if (errors.length) {
     const box = element("div", "errors");
     box.append(element("strong", "", "Néhány tananyag nem tölthető be:"));
@@ -462,7 +612,12 @@ function render() {
     main.append(box);
   }
   if (!currentUnit) {
-    main.append(element("h1", "", "Még nincs elérhető tananyag"), element("p", "lead", "Másolj egy érvényes JSON-tananyagot az alkalmazás mappájába, majd frissítsd az oldalt."));
+    const emptyTitle = units.length ? "Ebben a csoportban még nincs tananyag" : "Még nincs elérhető tananyag";
+    const emptyMessage = units.length
+      ? "Tölts be egy JSON-tananyagot, vagy válassz egy másik csoportot."
+      : "Tölts be egy érvényes JSON-tananyagot, vagy másold a fájlt az alkalmazás mappájába.";
+    main.append(element("h1", "", emptyTitle), element("p", "lead", emptyMessage));
+    main.append(button("JSON betöltése", "button button-primary", () => document.querySelector("#unit-file-input").click()));
     return;
   }
   document.querySelector("#top-title").textContent = currentUnit.title;
@@ -473,6 +628,34 @@ function render() {
   if (currentUnit.subtitle) title.append(element("p", "subtitle", currentUnit.subtitle));
   head.append(title);
   if (currentUnit.estimated_minutes) head.append(element("div", "time-pill", `◷  Kb. ${currentUnit.estimated_minutes} perc`));
+  const groupPicker = element("label", "group-picker");
+  groupPicker.append(element("span", "", "Csoport"));
+  const groupSelect = document.createElement("select");
+  groupSelect.setAttribute("aria-label", `${currentUnit.title} csoportja`);
+  const ungroupedOption = element("option", "", "Csoport nélkül");
+  ungroupedOption.value = UNGROUPED;
+  groupSelect.append(ungroupedOption);
+  groups.forEach((group) => {
+    const option = element("option", "", group.name);
+    option.value = group.id;
+    groupSelect.append(option);
+  });
+  groupSelect.value = groupAssignments[currentUnit.id] || UNGROUPED;
+  groupSelect.addEventListener("change", () => {
+    save();
+    groupAssignments[currentUnit.id] = groupSelect.value;
+    saveLibrary();
+    if (groupAssignments[currentUnit.id] !== currentGroupId) {
+      const visibleUnits = unitsInCurrentGroup();
+      currentUnit = visibleUnits[0] || null;
+      page = 0;
+      if (currentUnit) save();
+      else clearCurrentUnit();
+    }
+    render();
+  });
+  groupPicker.append(groupSelect);
+  head.append(groupPicker);
   main.append(head);
   const completed = Math.min(Math.max(unitState().reached - 1, 0), currentUnit.sections.length);
   const percent = Math.round(completed / currentUnit.sections.length * 100);
@@ -519,6 +702,46 @@ async function init() {
     progress = {};
     showError(`A mentett haladás nem olvasható: ${error.message}. Az új mentések felülírhatják.`);
   }
+  let initializeGroups = false;
+  try {
+    const storedLibrary = localStorage.getItem(libraryKey);
+    if (storedLibrary) {
+      const library = JSON.parse(storedLibrary);
+      if (!library || typeof library !== "object" || Array.isArray(library) ||
+          !Array.isArray(library.groups) || !library.groupAssignments ||
+          typeof library.groupAssignments !== "object" || Array.isArray(library.groupAssignments)) {
+        throw new Error("Érvénytelen könyvtárformátum.");
+      }
+      const groupIds = new Set();
+      groups = library.groups.map((group) => {
+        if (!group || typeof group.id !== "string" || !group.id || typeof group.name !== "string" || !group.name.trim() ||
+            groupIds.has(group.id)) throw new Error("Érvénytelen csoportadat.");
+        groupIds.add(group.id);
+        return { id: group.id, name: group.name.trim() };
+      });
+      groupAssignments = Object.assign(Object.create(null), library.groupAssignments);
+      currentGroupId = typeof library.currentGroupId === "string" ? library.currentGroupId : null;
+    } else {
+      groups = [{ id: "didaktika", name: "Didaktika" }];
+      initializeGroups = true;
+    }
+  } catch (error) {
+    groups = [{ id: "didaktika", name: "Didaktika" }];
+    groupAssignments = Object.create(null);
+    currentGroupId = null;
+    initializeGroups = true;
+    showError(`A mentett csoportok nem olvashatók: ${error.message}. Az alapértelmezett Didaktika csoportot használjuk.`);
+  }
+  try {
+    const storedUnits = localStorage.getItem(importedUnitsKey);
+    if (storedUnits) {
+      importedUnits = JSON.parse(storedUnits);
+      if (!Array.isArray(importedUnits)) throw new Error("Az importált tananyagok listája hibás.");
+    }
+  } catch (error) {
+    importedUnits = [];
+    showError(`Az importált tananyagok nem olvashatók: ${error.message}`);
+  }
   try {
     const response = await fetch("/api/units");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -535,7 +758,34 @@ async function init() {
         errors.push(`${file.name}: ${error.message}`);
       }
     });
-    currentUnit = units.find((unit) => unit.id === savedUnitId) || units[0] || null;
+    const validImports = [];
+    importedUnits.forEach((data, index) => {
+      try {
+        const unit = validate(data);
+        if (ids.has(unit.id)) throw new Error(`Ismétlődő tanegység-azonosító: ${unit.id}`);
+        ids.add(unit.id);
+        units.push(unit);
+        validImports.push(unit);
+      } catch (error) {
+        errors.push(`Importált tananyag ${index + 1}: ${error.message}`);
+      }
+    });
+    importedUnits = validImports;
+    if (initializeGroups) {
+      units.forEach((unit) => { groupAssignments[unit.id] = groups[0]?.id || UNGROUPED; });
+    } else {
+      units.forEach((unit) => {
+        if (!groups.some((group) => group.id === groupAssignments[unit.id]) && groupAssignments[unit.id] !== UNGROUPED) {
+          groupAssignments[unit.id] = groups[0]?.id || UNGROUPED;
+        }
+      });
+    }
+    if (!groups.some((group) => group.id === currentGroupId) && currentGroupId !== UNGROUPED) {
+      currentGroupId = groups[0]?.id || UNGROUPED;
+    }
+    saveLibrary();
+    currentUnit = units.find((unit) => unit.id === savedUnitId && unitsInCurrentGroup().includes(unit)) ||
+      unitsInCurrentGroup()[0] || null;
     if (currentUnit) {
       const state = unitState();
       page = Number.isInteger(state.currentPage) && state.currentPage >= 0 && state.currentPage <= state.reached
@@ -546,5 +796,29 @@ async function init() {
     main.replaceChildren(element("h1", "", "Nem sikerült betölteni a tananyagokat"), element("p", "lead", `Ellenőrizd, hogy fut-e a helyi szerver, majd frissítsd az oldalt. Részletek: ${error.message}`));
   }
 }
+
+document.querySelector("#add-group").addEventListener("click", createGroup);
+document.querySelector("#import-unit").addEventListener("click", () => document.querySelector("#unit-file-input").click());
+document.querySelector("#unit-file-input").addEventListener("change", async (event) => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    const unit = validate(JSON.parse(await file.text()));
+    if (units.some((existing) => existing.id === unit.id)) {
+      throw new Error(`Már létezik ilyen azonosítójú tanegység: ${unit.id}`);
+    }
+    importedUnits.push(unit);
+    units.push(unit);
+    groupAssignments[unit.id] = groups.some((group) => group.id === currentGroupId) ? currentGroupId : UNGROUPED;
+    saveImportedUnits();
+    saveLibrary();
+    selectUnit(unit);
+  } catch (error) {
+    showError(`A JSON-tananyag nem tölthető be: ${error.message}`);
+  } finally {
+    input.value = "";
+  }
+});
 
 init();

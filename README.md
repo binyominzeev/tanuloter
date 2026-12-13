@@ -40,7 +40,11 @@ Az összegzésben saját kérdés–válasz párokat is hozzáadhatsz: másold b
 
 ## Új tananyag hozzáadása
 
-Másolj egy UTF-8 kódolású, `.json` kiterjesztésű fájlt az alkalmazás mappájába a `first.json` mellé, majd indítsd újra az ablakot vagy frissítsd a böngészős oldalt. A fájlok név szerinti sorrendben jelennek meg. Minden tanegységnek egyedi, tartós `id` értéket adj; a mentés ehhez az azonosítóhoz és a részek sorrendjéhez kötődik. Meglévő tananyag részeinek átrendezése vagy jelentős módosítása esetén használj új `id`-t, hogy a régi válaszok ne kerüljenek másik részhez. A hibás fájlok neve és a hiba megjelenik az oldalon, a többi tananyag ettől még használható.
+Az oldalsáv **JSON betöltése** gombjával válassz ki egy UTF-8 kódolású JSON-fájlt. Egy fájl egy tanegységet tartalmazzon, a `first.json` mintájával megegyező formátumban. Az import az éppen kiválasztott csoportba kerül; válaszd ki a célcsoportot előtte, vagy hozz létre egy újat. Az alkalmazás ellenőrzi a tartalmat, és jelzi, ha hibás vagy már létező tanegység-azonosítót tartalmaz. Az importált tananyag és a csoportbeállítások helyben, az alkalmazás tárhelyén maradnak; az eredeti fájl nem módosul.
+
+Az **Új csoport** gombbal hozz létre például *Genetika* vagy *Marketing* csoportot. A csoport melletti ceruza- és törlésgombbal átnevezheted vagy törölheted; a törölt csoport anyagai megmaradnak a **Csoport nélkül** listában. A megnyitott tanegység címe melletti **Csoport** választóval áthelyezheted az anyagot. Első használatkor a már meglévő tananyagok a **Didaktika** csoportba kerülnek. A csoportok és importált tananyagok a használt böngésző vagy asztali alkalmazás helyi tárhelyén tárolódnak, nem szinkronizálódnak más eszközökre.
+
+Továbbra is hozzáadhatsz fájlokat az alkalmazás mappájába a `first.json` mellé; ezek betöltéséhez indítsd újra az ablakot vagy frissítsd a böngészős oldalt. Minden tanegységnek egyedi, tartós `id` értéket adj; a haladás ehhez az azonosítóhoz és a részek sorrendjéhez kötődik. Meglévő tananyag részeinek átrendezése vagy jelentős módosítása esetén használj új `id`-t, hogy a régi válaszok ne kerüljenek másik részhez. A hibás fájlok neve és a hiba megjelenik az oldalon, a többi tananyag ettől még használható.
 
 A teljes mintát lásd: [first.json](first.json). A fő mezők:
 
