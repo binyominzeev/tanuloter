@@ -39,6 +39,22 @@
       <main id="main" tabindex="-1"><div class="loading">Tananyagaid betöltése…</div></main>
     </div>
   </div>
+  <dialog id="group-dialog" class="group-dialog" aria-labelledby="group-dialog-title" aria-describedby="group-dialog-description">
+    <form id="group-dialog-form">
+      <h2 id="group-dialog-title"></h2>
+      <p id="group-dialog-description"></p>
+      <label id="group-name-field" class="group-dialog-field">
+        <span>Csoport neve</span>
+        <input id="group-name-input" type="text" maxlength="60" autocomplete="off" required>
+      </label>
+      <p id="group-dialog-error" class="group-dialog-error" role="alert" hidden></p>
+      <div class="group-dialog-actions">
+        <button id="group-dialog-cancel" class="button button-secondary" type="button">Mégse</button>
+        <button id="group-dialog-delete" class="button button-danger" type="button" hidden>Törlés</button>
+        <button id="group-dialog-save" class="button button-primary" type="submit">Mentés</button>
+      </div>
+    </form>
+  </dialog>
   <div id="notice" role="alert" hidden></div>
 </body>
 </html>

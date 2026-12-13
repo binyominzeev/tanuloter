@@ -4,6 +4,10 @@ const main = document.querySelector("#main");
 const unitList = document.querySelector("#unit-list");
 const groupList = document.querySelector("#group-list");
 const notice = document.querySelector("#notice");
+const groupDialog = document.querySelector("#group-dialog");
+const groupDialogForm = document.querySelector("#group-dialog-form");
+const groupNameInput = document.querySelector("#group-name-input");
+const groupDialogError = document.querySelector("#group-dialog-error");
 const storageKey = "tanuloter-progress-v1";
 const currentUnitKey = "tanuloter-current-unit-v1";
 const importedUnitsKey = "tanuloter-imported-units-v1";
@@ -18,6 +22,7 @@ let errors = [];
 let progress = {};
 let currentUnit = null;
 let currentGroupId = null;
+let groupDialogAction = null;
 let page = 0;
 
 function element(tag, className, text) {
@@ -215,47 +220,71 @@ function selectGroup(groupId) {
   render();
 }
 
-function createGroup() {
-  const name = window.prompt("Az új csoport neve:");
-  if (name === null) return;
-  const normalizedName = name.trim();
-  if (!normalizedName) {
-    showError("A csoport neve nem lehet üres.");
-    return;
-  }
-  if (groups.some((group) => group.name.toLocaleLowerCase() === normalizedName.toLocaleLowerCase())) {
-    showError("Már létezik ilyen nevű csoport.");
-    return;
-  }
-  save();
-  groups.push({ id: `group-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name: normalizedName });
-  currentGroupId = groups[groups.length - 1].id;
-  currentUnit = null;
-  page = 0;
-  saveLibrary();
-  clearCurrentUnit();
-  render();
+function openGroupDialog(group = null) {
+  groupDialogAction = group ? { type: "rename", group } : { type: "create" };
+  document.querySelector("#group-dialog-title").textContent = group ? "Csoport átnevezése" : "Új csoport";
+  document.querySelector("#group-dialog-description").textContent = group
+    ? "Adj új nevet a csoportnak."
+    : "Hozz létre egy csoportot a tananyagaid rendezéséhez.";
+  document.querySelector("#group-name-field").hidden = false;
+  document.querySelector("#group-dialog-delete").hidden = true;
+  document.querySelector("#group-dialog-save").hidden = false;
+  groupNameInput.value = group?.name || "";
+  groupDialogError.textContent = "";
+  groupDialogError.hidden = true;
+  groupDialog.showModal();
+  groupNameInput.focus();
 }
 
-function renameGroup(group) {
-  const name = window.prompt("A csoport új neve:", group.name);
-  if (name === null) return;
-  const normalizedName = name.trim();
-  if (!normalizedName) {
-    showError("A csoport neve nem lehet üres.");
+function openDeleteGroupDialog(group) {
+  groupDialogAction = { type: "delete", group };
+  document.querySelector("#group-dialog-title").textContent = "Csoport törlése";
+  document.querySelector("#group-dialog-description").textContent =
+    `Törlöd a(z) „${group.name}” csoportot? A tananyagok megmaradnak a „Csoport nélkül” listában.`;
+  document.querySelector("#group-name-field").hidden = true;
+  document.querySelector("#group-dialog-save").hidden = true;
+  document.querySelector("#group-dialog-delete").hidden = false;
+  groupDialogError.textContent = "";
+  groupDialogError.hidden = true;
+  groupDialog.showModal();
+  document.querySelector("#group-dialog-delete").focus();
+}
+
+function saveGroupDialog(event) {
+  event.preventDefault();
+  if (!groupDialogAction || groupDialogAction.type === "delete") return;
+  const name = groupNameInput.value.trim();
+  if (!name) {
+    groupDialogError.textContent = "A csoport neve nem lehet üres.";
+    groupDialogError.hidden = false;
+    groupNameInput.focus();
     return;
   }
-  if (groups.some((item) => item.id !== group.id && item.name.toLocaleLowerCase() === normalizedName.toLocaleLowerCase())) {
-    showError("Már létezik ilyen nevű csoport.");
+  const { type, group } = groupDialogAction;
+  if (groups.some((item) => item.id !== group?.id && item.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+    groupDialogError.textContent = "Már létezik ilyen nevű csoport.";
+    groupDialogError.hidden = false;
+    groupNameInput.focus();
     return;
   }
-  group.name = normalizedName;
-  saveLibrary();
+  groupDialogAction = null;
+  groupDialog.close();
+  if (type === "create") {
+    save();
+    groups.push({ id: `group-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name });
+    currentGroupId = groups[groups.length - 1].id;
+    currentUnit = null;
+    page = 0;
+    saveLibrary();
+    clearCurrentUnit();
+  } else {
+    group.name = name;
+    saveLibrary();
+  }
   render();
 }
 
 function deleteGroup(group) {
-  if (!window.confirm(`Törlöd a(z) „${group.name}” csoportot? A tananyagok megmaradnak a „Csoport nélkül” listában.`)) return;
   save();
   groups = groups.filter((item) => item.id !== group.id);
   units.forEach((unit) => {
@@ -316,11 +345,11 @@ function renderGroups() {
     select.append(element("span", "group-name", group.name), element("span", "group-count", String(groupCount(group.id))));
     if (group.id === currentGroupId) select.setAttribute("aria-current", "true");
     row.append(select);
-    const rename = button("✎", "group-tool", () => renameGroup(group));
+    const rename = button("✎", "group-tool", () => openGroupDialog(group));
     rename.setAttribute("aria-label", `${group.name} átnevezése`);
     rename.title = "Csoport átnevezése";
     row.append(rename);
-    const remove = button("×", "group-tool", () => deleteGroup(group));
+    const remove = button("×", "group-tool", () => openDeleteGroupDialog(group));
     remove.setAttribute("aria-label", `${group.name} törlése`);
     remove.title = "Csoport törlése";
     row.append(remove);
@@ -797,7 +826,20 @@ async function init() {
   }
 }
 
-document.querySelector("#add-group").addEventListener("click", createGroup);
+document.querySelector("#add-group").addEventListener("click", () => openGroupDialog());
+groupDialogForm.addEventListener("submit", saveGroupDialog);
+document.querySelector("#group-dialog-cancel").addEventListener("click", () => {
+  groupDialogAction = null;
+  groupDialog.close();
+});
+document.querySelector("#group-dialog-delete").addEventListener("click", () => {
+  const action = groupDialogAction;
+  if (action?.type !== "delete") return;
+  groupDialogAction = null;
+  groupDialog.close();
+  deleteGroup(action.group);
+});
+groupDialog.addEventListener("cancel", () => { groupDialogAction = null; });
 document.querySelector("#import-unit").addEventListener("click", () => document.querySelector("#unit-file-input").click());
 document.querySelector("#unit-file-input").addEventListener("change", async (event) => {
   const input = event.currentTarget;
