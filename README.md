@@ -2,6 +2,8 @@
 
 Egyszerű, egyszemélyes, magyar nyelvű tanulási felület. A tananyagok helyi JSON-fájlokból vagy beillesztett JSON-ból tölthetők be, a haladás és a válaszok az alkalmazás helyi tárhelyére kerülnek. Használatához nincs szükség internetkapcsolatra vagy fiókra.
 
+<img width="1920" height="1080" alt="Screenshot from 2026-12-15 08-02-01" src="https://github.com/user-attachments/assets/26417977-fb4c-4783-b21c-7f543e14b842" />
+
 ## Tananyagkészítés röviden
 
 1. Tárd fel a témát, majd készíts és ellenőrizz egy [tantervet](prompts/01-tanterv.md).
