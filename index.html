@@ -21,6 +21,7 @@
       <div class="library-actions">
         <button id="add-group" class="library-action" type="button">+ Új csoport</button>
         <button id="import-unit" class="library-action" type="button">JSON betöltése</button>
+        <button id="paste-unit" class="library-action paste-unit-action" type="button">JSON beillesztése</button>
         <input id="unit-file-input" type="file" accept=".json,application/json" hidden>
       </div>
       <div id="group-list" class="group-list" aria-label="Tanulási csoportok"></div>
@@ -52,6 +53,19 @@
         <button id="group-dialog-cancel" class="button button-secondary" type="button">Mégse</button>
         <button id="group-dialog-delete" class="button button-danger" type="button" hidden>Törlés</button>
         <button id="group-dialog-save" class="button button-primary" type="submit">Mentés</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="paste-dialog" class="group-dialog paste-dialog" aria-labelledby="paste-dialog-title" aria-describedby="paste-dialog-description">
+    <form id="paste-form">
+      <h2 id="paste-dialog-title">JSON beillesztése</h2>
+      <p id="paste-dialog-description">Illeszd be egy tanegység JSON-tartalmát. A tananyag a kiválasztott csoportba kerül.</p>
+      <label class="group-dialog-field" for="paste-json">JSON-tartalom</label>
+      <textarea id="paste-json" rows="12" spellcheck="false" required></textarea>
+      <p id="paste-error" class="group-dialog-error" role="alert" hidden></p>
+      <div class="group-dialog-actions">
+        <button id="paste-cancel" class="button button-secondary" type="button">Mégse</button>
+        <button class="button button-primary" type="submit">Tananyag mentése</button>
       </div>
     </form>
   </dialog>

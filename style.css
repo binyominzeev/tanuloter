@@ -14,6 +14,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .library-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 16px}
 .library-action{border:1px solid #47695c;border-radius:7px;background:#24483e;color:#eaf1e9;padding:9px 5px;font-size:11px;font-weight:600}
 .library-action:hover{background:#315c4d}
+.paste-unit-action{grid-column:1 / -1}
 .group-list{display:grid;gap:4px}
 .group-row{display:flex;align-items:center;gap:3px}
 .group-button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex:1;border:0;border-radius:8px;background:transparent;color:#c5d6cd;padding:9px 10px;text-align:left;font-size:12px}
@@ -72,6 +73,8 @@ dialog.group-dialog::backdrop{background:#193d3680}
 .group-dialog p{margin:0 0 20px;color:#718477;font-size:13px;line-height:1.6}
 .group-dialog-field{display:block;color:#4d6755;font-size:12px;font-weight:700}
 .group-dialog-field input{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid #dce6da;border-radius:8px;background:#fdfefc;color:#2c4737;font-weight:400}
+.paste-dialog.group-dialog{width:min(650px,calc(100% - 32px))}
+.paste-dialog textarea{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid #dce6da;border-radius:8px;background:#fdfefc;color:#2c4737;resize:vertical;font-family:monospace;font-size:13px}
 .group-dialog .group-dialog-error{margin:10px 0 0;color:#a34436;font-size:12px}
 .group-dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px}
 .button-danger{background:#9a493c;color:white}.button-danger:hover{background:#81382e}

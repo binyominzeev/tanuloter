@@ -16,6 +16,7 @@ const UNGROUPED = "ungrouped";
 let markdown;
 let units = [];
 let importedUnits = [];
+let importsReadable = true;
 let groups = [];
 let groupAssignments = Object.create(null);
 let errors = [];
@@ -50,16 +51,6 @@ function saveLibrary() {
     return true;
   } catch (error) {
     showError(`Nem sikerült menteni a csoportokat: ${error.message}`);
-    return false;
-  }
-}
-
-function saveImportedUnits() {
-  try {
-    localStorage.setItem(importedUnitsKey, JSON.stringify(importedUnits));
-    return true;
-  } catch (error) {
-    showError(`Nem sikerült menteni az importált tananyagot: ${error.message}`);
     return false;
   }
 }
@@ -134,6 +125,25 @@ function validate(unit) {
     throw new Error("A kötelező feladathoz vagy önreflexióhoz hiányzik a megfelelő rész.");
   }
   return unit;
+}
+
+function importUnit(text) {
+  const unit = validate(JSON.parse(text));
+  if (!importsReadable) throw new Error("A mentett tananyagok nem olvashatók, ezért az importálás nem lehetséges.");
+  if (units.some((existing) => existing.id === unit.id) ||
+      importedUnits.some((existing) => existing?.id === unit.id)) {
+    throw new Error(`Már létezik ilyen azonosítójú tanegység: ${unit.id}`);
+  }
+  const nextImports = [...importedUnits, unit];
+  try {
+    localStorage.setItem(importedUnitsKey, JSON.stringify(nextImports));
+  } catch (error) {
+    throw new Error(`Nem sikerült helyben menteni az importált tananyagot: ${error.message}`);
+  }
+  importedUnits = nextImports;
+  units.push(unit);
+  groupAssignments[unit.id] = groups.some((group) => group.id === currentGroupId) ? currentGroupId : UNGROUPED;
+  selectUnit(unit);
 }
 
 function unitState() {
@@ -769,7 +779,8 @@ async function init() {
     }
   } catch (error) {
     importedUnits = [];
-    showError(`Az importált tananyagok nem olvashatók: ${error.message}`);
+    importsReadable = false;
+    showError(`Az importált tananyagok nem olvashatók: ${error.message}. Új importálás nem lehetséges.`);
   }
   try {
     const response = await fetch("/api/units");
@@ -787,19 +798,16 @@ async function init() {
         errors.push(`${file.name}: ${error.message}`);
       }
     });
-    const validImports = [];
     importedUnits.forEach((data, index) => {
       try {
         const unit = validate(data);
         if (ids.has(unit.id)) throw new Error(`Ismétlődő tanegység-azonosító: ${unit.id}`);
         ids.add(unit.id);
         units.push(unit);
-        validImports.push(unit);
       } catch (error) {
         errors.push(`Importált tananyag ${index + 1}: ${error.message}`);
       }
     });
-    importedUnits = validImports;
     if (initializeGroups) {
       units.forEach((unit) => { groupAssignments[unit.id] = groups[0]?.id || UNGROUPED; });
     } else {
@@ -846,20 +854,34 @@ document.querySelector("#unit-file-input").addEventListener("change", async (eve
   const file = input.files[0];
   if (!file) return;
   try {
-    const unit = validate(JSON.parse(await file.text()));
-    if (units.some((existing) => existing.id === unit.id)) {
-      throw new Error(`Már létezik ilyen azonosítójú tanegység: ${unit.id}`);
-    }
-    importedUnits.push(unit);
-    units.push(unit);
-    groupAssignments[unit.id] = groups.some((group) => group.id === currentGroupId) ? currentGroupId : UNGROUPED;
-    saveImportedUnits();
-    saveLibrary();
-    selectUnit(unit);
+    importUnit(await file.text());
   } catch (error) {
     showError(`A JSON-tananyag nem tölthető be: ${error.message}`);
   } finally {
     input.value = "";
+  }
+});
+
+const pasteDialog = document.querySelector("#paste-dialog");
+const pasteInput = document.querySelector("#paste-json");
+const pasteError = document.querySelector("#paste-error");
+document.querySelector("#paste-unit").addEventListener("click", () => {
+  pasteError.hidden = true;
+  pasteError.textContent = "";
+  pasteDialog.showModal();
+  pasteInput.focus();
+});
+document.querySelector("#paste-cancel").addEventListener("click", () => pasteDialog.close());
+document.querySelector("#paste-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  try {
+    importUnit(pasteInput.value);
+    pasteInput.value = "";
+    pasteDialog.close();
+  } catch (error) {
+    pasteError.textContent = `A JSON-tananyag nem tölthető be: ${error.message}`;
+    pasteError.hidden = false;
+    pasteInput.focus();
   }
 });
 

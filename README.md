@@ -1,6 +1,6 @@
 # Tanulótér
 
-Egyszerű, egyszemélyes, magyar nyelvű tanulási felület. A tananyagok helyi JSON-fájlokból töltődnek be, a haladás és a válaszok az alkalmazás helyi tárhelyére kerülnek. Használatához nincs szükség internetkapcsolatra vagy fiókra.
+Egyszerű, egyszemélyes, magyar nyelvű tanulási felület. A tananyagok helyi JSON-fájlokból vagy beillesztett JSON-ból tölthetők be, a haladás és a válaszok az alkalmazás helyi tárhelyére kerülnek. Használatához nincs szükség internetkapcsolatra vagy fiókra.
 
 ## Indítás ablakban Linuxon
 
@@ -41,6 +41,8 @@ Az összegzésben saját kérdés–válasz párokat is hozzáadhatsz: másold b
 ## Új tananyag hozzáadása
 
 Az oldalsáv **JSON betöltése** gombjával válassz ki egy UTF-8 kódolású JSON-fájlt. Egy fájl egy tanegységet tartalmazzon, a `first.json` mintájával megegyező formátumban. Az import az éppen kiválasztott csoportba kerül; válaszd ki a célcsoportot előtte, vagy hozz létre egy újat. Az alkalmazás ellenőrzi a tartalmat, és jelzi, ha hibás vagy már létező tanegység-azonosítót tartalmaz. Az importált tananyag és a csoportbeállítások helyben, az alkalmazás tárhelyén maradnak; az eredeti fájl nem módosul.
+
+Az **JSON beillesztése** gombbal egy tanegység teljes JSON-szövege közvetlenül beilleszthető, majd a **Tananyag mentése** gombbal hozzáadható a kiválasztott csoporthoz. A fájlból és szövegből importált anyagokat az alkalmazás saját helyi tárhelye (`localStorage`) őrzi, és újraindításkor onnan tölti vissza; az eredeti kiválasztott fájl ezután törölhető. A tárhely mérete korlátozott, a böngésző webhelyadatainak vagy az asztali alkalmazás adatainak törlésével az importált anyagok is elvesznek. A biztonsági mentéshez őrizd meg az eredeti JSON-t.
 
 Az **Új csoport** gombbal hozz létre például *Genetika* vagy *Marketing* csoportot. A csoport melletti ceruza- és törlésgombbal átnevezheted vagy törölheted; a törölt csoport anyagai megmaradnak a **Csoport nélkül** listában. A megnyitott tanegység címe melletti **Csoport** választóval áthelyezheted az anyagot. Első használatkor a már meglévő tananyagok a **Didaktika** csoportba kerülnek. A csoportok és importált tananyagok a használt böngésző vagy asztali alkalmazás helyi tárhelyén tárolódnak, nem szinkronizálódnak más eszközökre.
 
