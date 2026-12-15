@@ -2,6 +2,14 @@
 
 Egyszerű, egyszemélyes, magyar nyelvű tanulási felület. A tananyagok helyi JSON-fájlokból vagy beillesztett JSON-ból tölthetők be, a haladás és a válaszok az alkalmazás helyi tárhelyére kerülnek. Használatához nincs szükség internetkapcsolatra vagy fiókra.
 
+## Tananyagkészítés röviden
+
+1. Tárd fel a témát, majd készíts és ellenőrizz egy [tantervet](prompts/01-tanterv.md).
+2. A tanterv alapján dolgozd ki külön-külön az [egységeket JSON-ba](prompts/02-tanegyseg.md), ellenőrizd, majd importáld őket.
+3. A tanulás után készíts [visszajelzés-összegzést](prompts/03-visszajelzes.md), és frissítsd vele a [tantervet](prompts/04-tanterv-frissitese.md).
+
+Lépésről lépésre: [a teljes tananyagkészítési folyamat](#tananyag-készítése-ai-val).
+
 ## Indítás ablakban Linuxon
 
 Kattints duplán a `Tanuloter.desktop` indítóra. Ha a fájlkezelő rákérdez, engedélyezd az indító futtatását („Allow Launching” vagy „Indítás engedélyezése”). Az ablak bezárásával az alkalmazás leáll.
@@ -37,6 +45,18 @@ A részek sorrendben nyílnak meg, de a már bejárt részek bármikor újra meg
 A gyakorlati feladatnál és az önreflexiónál a másolás gomb az adott rész kérdés–válasz párjait JSON-ként a vágólapra helyezi, a tanegység és a rész címével, valamint a feladat utasításával együtt. Az üres válaszok is szerepelnek benne. A kimásolt tartalmat például beillesztheted egy beszélgetésbe; megosztás előtt ellenőrizd, milyen személyes gondolatokat tartalmaz.
 
 Az összegzésben saját kérdés–válasz párokat is hozzáadhatsz: másold be külön a kérdést és a teljes választ, majd kattints a hozzáadásra. A mentett kérdésekre kattintva lenyílik a válasz, amely Markdown formázással jelenik meg; a beillesztett HTML-kód szöveg marad. A törlés gombbal eltávolíthatod a párt. Ezek a bejegyzések tanegységenként, a haladáshoz hasonlóan csak az adott alkalmazás helyi tárhelyén maradnak meg.
+
+## Tananyag készítése AI-val
+
+Készítsd el a tananyagot lépésenként. A tanterv a tartalom és a források közös, verziózott alapja; ne támaszkodj arra, hogy egy későbbi beszélgetés látni fogja a korábbi chatet.
+
+1. **Téma feltárása:** beszéljétek át a témát, a célközönséget és azt, mit tudjon a tanuló a sorozat végén. A beszélgetés végén használd a [tantervkészítő promptot](prompts/01-tanterv.md).
+2. **Tanterv ellenőrzése:** nézd át az egységek sorrendjét, céljait, tartalmi gerincét és forrásait. Javítsd, ami hiányzik vagy pontatlan, majd mentsd el például `tanterv-v1.md` néven. A tanterv tartalmazza a későbbi kidolgozáshoz szükséges tényleges tényeket és példákat is, ne csak címeket.
+3. **Egységek elkészítése:** egységenként indíts külön beszélgetést, és add meg a jóváhagyott tantervet, a [first.json](first.json) mintát, valamint az [egységkidolgozó promptot](prompts/02-tanegyseg.md). Kérd le a megfelelő sorszámú egységet. Ellenőrizd a JSON-t, mentsd külön `.json` fájlba, majd töltsd be az alkalmazásba az [Új tananyag hozzáadása](#új-tananyag-hozzáadása) szerint.
+4. **Tanulói visszajelzés:** az egység megbeszélése után kérj összegzést a [visszajelzés-összegző prompttal](prompts/03-visszajelzes.md). Ellenőrizd a leírtakat; a modell által forrás vagy megerősítés nélkül felvetett állításokat ne kezeld tényként.
+5. **Tanterv frissítése és folytatás:** építsd be a jóváhagyott visszajelzést a még el nem készült egységekbe a [tantervfrissítő prompttal](prompts/04-tanterv-frissitese.md), és ments új verziót (például `tanterv-v2.md`). A következő egységet már ebből készítsd. A régi verziókat és a már exportált JSON-fájlokat őrizd meg.
+
+**Ellenőrzési pontok:** minden egységnél ellenőrizd, hogy a JSON importálható-e, a tanulási célokat valóban méri-e, és a tartalom a tantervre támaszkodik-e. Jelentős átdolgozás esetén adj az egységnek új `id`-t, hogy a korábban elmentett válaszok ne kerüljenek át másik tananyaghoz. A promptok egy helyen: [prompts.md](prompts.md).
 
 ## Új tananyag hozzáadása
 
